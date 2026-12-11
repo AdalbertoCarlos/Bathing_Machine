@@ -26,6 +26,10 @@ public class MaquinaBanho {
             }
         }
     }
+
+
+
+
     public void retirarPet() {
 
         if (temPet && petLimpo) {
@@ -49,38 +53,77 @@ public class MaquinaBanho {
         }
     }
 
-    public void darBanho(){
 
 
 
-        if(temPet && maquinaLimpa){
 
-            if (nivelAgua >= 3 && nivelShampoo >=1){
 
-                nivelShampoo -=2;
-                nivelAgua -=10;
+    public void darBanho() {
 
-            }else {
+        if (temPet && maquinaLimpa && !petLimpo) {
 
-                if (nivelShampoo < 1){
-                    System.out.println("Abastecer o Shampoo");
+            if (nivelAgua >= 10 && nivelShampoo >= 2) {
 
-                }else {
+                nivelShampoo -= 2;
+                nivelAgua -= 10;
+                petLimpo = true;
 
-                    System.out.println("Abastecer a Água");
+                System.out.println("Banho realizado com sucesso.");
 
-                }
+            } else if (nivelShampoo < 2) {
+
+                System.out.println("Nível de shampoo insuficiente.");
+
+            } else {
+
+                System.out.println("Nível de água insuficiente.");
             }
-            System.out.println("Pet Lavado ");
+
+        } else if (!temPet) {
+
+            System.out.println("Não há pet na máquina.");
+
+        } else if (!maquinaLimpa) {
+
+            System.out.println("Necessário limpar a máquina.");
+
+        } else {
+
+            System.out.println("O pet já está limpo.");
+        }
+    }
+
+
+
+    public void abastecerShampoo() {
+
+        if (nivelShampoo + 2 <= 10) {
+
+            nivelShampoo += 2;
+
+            System.out.println("Shampoo abastecido com sucesso.");
+            System.out.println("Nível de shampoo: " + nivelShampoo + " litros");
+
+        } else {
+
+            System.out.println("Espaço insuficiente para abastecer 2 litros de shampoo.");
 
         }
-
-    }
-    public void abastecerShampoo(){
-
-
     }
     public void abastecerAgua(){
+
+        if (nivelAgua + 2 <= 30) {
+
+            nivelAgua += 2;
+
+            System.out.println("Água abastecida com sucesso.");
+            System.out.println("Nível de Água: " + nivelAgua + " litros");
+
+        } else {
+
+            System.out.println("Espaço insuficiente para abastecer 2 litros de Água.");
+
+        }
 
     }
     public void verificarNivelAgua(){
@@ -92,6 +135,8 @@ public class MaquinaBanho {
     public void verificarPet(){
 
     }
+
+
 
     public void limparMaquina() {
 
