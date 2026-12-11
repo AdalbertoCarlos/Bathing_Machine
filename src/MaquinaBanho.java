@@ -51,6 +51,30 @@ public class MaquinaBanho {
 
     public void darBanho(){
 
+
+
+        if(temPet && maquinaLimpa){
+
+            if (nivelAgua >= 3 && nivelShampoo >=1){
+
+                nivelShampoo -=2;
+                nivelAgua -=10;
+
+            }else {
+
+                if (nivelShampoo < 1){
+                    System.out.println("Abastecer o Shampoo");
+
+                }else {
+
+                    System.out.println("Abastecer a Água");
+
+                }
+            }
+            System.out.println("Pet Lavado ");
+
+        }
+
     }
     public void abastecerShampoo(){
 
@@ -69,31 +93,40 @@ public class MaquinaBanho {
 
     }
 
-    public void limparMaquina(){
+    public void limparMaquina() {
 
+        if (!maquinaLimpa && !temPet && nivelShampoo >= 1 && nivelAgua >= 3) {
+
+            System.out.println("Maquina se encontra suja , Efetuada a limpeza da Máquina");
+
+            nivelShampoo -= 1;
+            nivelAgua -= 3;
+            maquinaLimpa = true;
+
+            System.out.println("Nível de Água :" + nivelAgua);
+            System.out.println("Nível de Shampoo :" + nivelShampoo);
+
+        } else if (maquinaLimpa) {
+
+            System.out.println("Máquina se encontra limpa");
+        } else {
+
+            if (temPet) {
+
+                System.out.println("Ainda Existe Pet na Máquina de Banho");
+
+            } else {
+
+                if (nivelAgua < 3) {
+
+                    System.out.println("Nível de Água a baixo " + nivelAgua);
+
+                } else {
+
+                    System.out.println("Nível do Shampoo baixo do Nível " + nivelShampoo);
+
+                }
+            }
+        }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 }
