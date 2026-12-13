@@ -1,177 +1,168 @@
 public class MaquinaBanho {
 
-    private int nivelAgua = 30;
-    private int nivelShampoo = 10;
+    private static final int CAPACIDADE_AGUA = 30;
+    private static final int CAPACIDADE_SHAMPOO = 10;
+    private static final int CONSUMO_AGUA_BANHO = 10;
+    private static final int CONSUMO_SHAMPOO_BANHO = 2;
+    private static final int CONSUMO_AGUA_LIMPEZA = 3;
+    private static final int CONSUMO_SHAMPOO_LIMPEZA = 1;
+    private static final int QUANTIDADE_ABASTECIMENTO = 2;
+
+    private int nivelAgua = CAPACIDADE_AGUA;
+    private int nivelShampoo = CAPACIDADE_SHAMPOO;
     private boolean temPet = false;
     private boolean petLimpo = false;
-    private boolean maquinaLimpa = false;
+    private boolean maquinaLimpa = true;
 
+    public void colocarPet() {
 
-    public void colocarPet(){
+        if (temPet) {
+            System.out.println("A máquina está ocupada.");
 
-        if(maquinaLimpa && !temPet){
+        } else if (!maquinaLimpa) {
+            System.out.println("Limpe a máquina antes de colocar outro pet.");
 
-            temPet =true;
+        } else {
+            temPet = true;
             petLimpo = false;
 
-            System.out.println("Permitido entrada de Pet");
-        }else {
-            if(temPet){
+            System.out.println("Pet colocado com sucesso.");
+        }
+    }
 
-                System.out.println("Máquina ocupada ");
+    public void retirarPet() {
 
-            } else {
+        if (!temPet) {
+            System.out.println("A máquina está vazia.");
 
-                System.out.println("Necessário limpar a Maquina antes e colocar proximo Pet");
+        } else {
+
+            maquinaLimpa = petLimpo;
+            temPet = false;
+            petLimpo = false;
+
+            System.out.println("Pet retirado com sucesso.");
+
+            if (!maquinaLimpa) {
+                System.out.println("Necessário limpar a máquina.");
             }
         }
     }
 
+    public void darBanho() {
 
+        if (!temPet) {
+            System.out.println("Não há pet na máquina.");
 
-
-    public void retirarPet() {
-
-        if (temPet && petLimpo) {
-
-            temPet = false;
-            maquinaLimpa = true;
-
-            System.out.println("Pet retirado com sucesso.");
-
-        } else if (temPet && !petLimpo) {
-
-            temPet = false;
-            maquinaLimpa = false;
-
-            System.out.println("Pet retirado sem tomar banho.");
+        } else if (!maquinaLimpa) {
             System.out.println("Necessário limpar a máquina.");
 
-        } else {
+        } else if (petLimpo) {
+            System.out.println("O pet já está limpo.");
 
+        } else if (nivelAgua < CONSUMO_AGUA_BANHO) {
+            System.out.println("Nível de água insuficiente.");
+
+        } else if (nivelShampoo < CONSUMO_SHAMPOO_BANHO) {
+            System.out.println("Nível de shampoo insuficiente.");
+
+        } else {
+            nivelAgua -= CONSUMO_AGUA_BANHO;
+            nivelShampoo -= CONSUMO_SHAMPOO_BANHO;
+            petLimpo = true;
+
+            System.out.println("Banho realizado com sucesso.");
+        }
+    }
+
+    public void abastecerAgua() {
+
+        if (nivelAgua + QUANTIDADE_ABASTECIMENTO <= CAPACIDADE_AGUA) {
+
+            nivelAgua += QUANTIDADE_ABASTECIMENTO;
+
+            System.out.println("Água abastecida com sucesso.");
+            verificarNivelAgua();
+
+        } else {
+            System.out.println("Espaço insuficiente no reservatório de água.");
+        }
+    }
+
+    public void abastecerShampoo() {
+
+        if (nivelShampoo + QUANTIDADE_ABASTECIMENTO <= CAPACIDADE_SHAMPOO) {
+
+            nivelShampoo += QUANTIDADE_ABASTECIMENTO;
+
+            System.out.println("Shampoo abastecido com sucesso.");
+            verificarNivelShampoo();
+
+        } else {
+            System.out.println("Espaço insuficiente no reservatório de shampoo.");
+        }
+    }
+
+    private void verificarNivel(int n) {
+
+        switch (n) {
+
+            case 1:
+                System.out.printf("Nível de água: %d litros%n", nivelAgua);
+                break;
+
+            case 2:
+                System.out.printf("Nível de shampoo: %d litros%n", nivelShampoo);
+                break;
+
+            default:
+                System.out.println("Opção inválida.");
+                break;
+        }
+    }
+
+    public void verificarNivelAgua() {
+        verificarNivel(1);
+    }
+
+    public void verificarNivelShampoo() {
+        verificarNivel(2);
+    }
+
+    public void verificarPet() {
+
+        if (temPet) {
+            System.out.println("Existe um pet na máquina.");
+
+        } else {
             System.out.println("A máquina está vazia.");
         }
     }
 
-
-
-
-
-
-    public void darBanho() {
-
-        if (temPet && maquinaLimpa && !petLimpo) {
-
-            if (nivelAgua >= 10 && nivelShampoo >= 2) {
-
-                nivelShampoo -= 2;
-                nivelAgua -= 10;
-                petLimpo = true;
-
-                System.out.println("Banho realizado com sucesso.");
-
-            } else if (nivelShampoo < 2) {
-
-                System.out.println("Nível de shampoo insuficiente.");
-
-            } else {
-
-                System.out.println("Nível de água insuficiente.");
-            }
-
-        } else if (!temPet) {
-
-            System.out.println("Não há pet na máquina.");
-
-        } else if (!maquinaLimpa) {
-
-            System.out.println("Necessário limpar a máquina.");
-
-        } else {
-
-            System.out.println("O pet já está limpo.");
-        }
-    }
-
-
-
-    public void abastecerShampoo() {
-
-        if (nivelShampoo + 2 <= 10) {
-
-            nivelShampoo += 2;
-
-            System.out.println("Shampoo abastecido com sucesso.");
-            System.out.println("Nível de shampoo: " + nivelShampoo + " litros");
-
-        } else {
-
-            System.out.println("Espaço insuficiente para abastecer 2 litros de shampoo.");
-
-        }
-    }
-    public void abastecerAgua(){
-
-        if (nivelAgua + 2 <= 30) {
-
-            nivelAgua += 2;
-
-            System.out.println("Água abastecida com sucesso.");
-            System.out.println("Nível de Água: " + nivelAgua + " litros");
-
-        } else {
-
-            System.out.println("Espaço insuficiente para abastecer 2 litros de Água.");
-
-        }
-
-    }
-    public void verificarNivelAgua(){
-
-    }
-    public void verificarNivelShampoo(){
-
-    }
-    public void verificarPet(){
-
-    }
-
-
-
     public void limparMaquina() {
 
-        if (!maquinaLimpa && !temPet && nivelShampoo >= 1 && nivelAgua >= 3) {
-
-            System.out.println("Maquina se encontra suja , Efetuada a limpeza da Máquina");
-
-            nivelShampoo -= 1;
-            nivelAgua -= 3;
-            maquinaLimpa = true;
-
-            System.out.println("Nível de Água :" + nivelAgua);
-            System.out.println("Nível de Shampoo :" + nivelShampoo);
+        if (temPet) {
+            System.out.println("Retire o pet antes de limpar a máquina.");
 
         } else if (maquinaLimpa) {
+            System.out.println("A máquina já está limpa.");
 
-            System.out.println("Máquina se encontra limpa");
+        } else if (nivelAgua < CONSUMO_AGUA_LIMPEZA) {
+            System.out.println("Nível de água insuficiente.");
+
+        } else if (nivelShampoo < CONSUMO_SHAMPOO_LIMPEZA) {
+            System.out.println("Nível de shampoo insuficiente.");
+
         } else {
 
-            if (temPet) {
+            nivelAgua -= CONSUMO_AGUA_LIMPEZA;
+            nivelShampoo -= CONSUMO_SHAMPOO_LIMPEZA;
+            maquinaLimpa = true;
 
-                System.out.println("Ainda Existe Pet na Máquina de Banho");
+            System.out.println("Limpeza realizada com sucesso.");
 
-            } else {
-
-                if (nivelAgua < 3) {
-
-                    System.out.println("Nível de Água a baixo " + nivelAgua);
-
-                } else {
-
-                    System.out.println("Nível do Shampoo baixo do Nível " + nivelShampoo);
-
-                }
-            }
+            verificarNivelAgua();
+            verificarNivelShampoo();
         }
     }
 }
